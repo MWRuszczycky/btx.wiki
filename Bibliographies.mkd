@@ -1,13 +1,26 @@
-# The bibliographies
+# Contents
 
-There are three types of bibliography that *btx* works with:
+* [The *working bibliography* and the `in` command](
+   #the-working-bibliography-and-the-in-command)
+* [The *import bibliography* and the `from` command](
+   #the-import-bibliography-and-the-from-command)
+    * [Resetting and unsetting the *import bibliography*](
+       #resetting-and-unsetting-the-import-bibliography)
+* [The *export bibliography* and the `to` command](
+   #the-export-bibliography-and-the-to-command)
+    * [Unsetting and changing the *export bibliography*](
+       #unsetting-and-changing-the-export-bibliography)
+
+# Overview
+
+When *btx* runs, it parses and loads *BibTeX* `.bib` files into memory separate from the original file. The *btx* script you write then manipulates these *bibliographies* without updating the original files until the biblography is either exchanged out or the script finishes execution. There are three types of bibliography that *btx* works with:
 1. The *working bibliography*, which is the focus and must always be set.
 2. The *import bibliography*, which is optionally set.
 3. The *export bibliography*, which is optionally set.
 
-## The working bibliography and the `in` command
+# The working bibliography and the `in` command
 
-The working bibliography must always be set and is the default bibliography to which most of the *btx* commands apply. This bibliography is set using the `in` command. For example,
+The working bibliography must always be set and is the default bibliography to which most of the *btx* commands apply. This bibliography is set using the `in` command to designate the `.bib` file to load. For example,
 ```
 btx in animals.bib and ...
 ```
@@ -17,17 +30,16 @@ You can also use the `in` command to *change* the working bibliography. For exam
 ```
 btx in animals.bib, new article, name Fish1989 and in plants.bib, new book, name Orchids2006
 ```
-has the following effects (see below for specifically how the individual commands are composed together):
-1. Set or create `animals.bib` as the working bibliography.
-2. Create a new `article` type entry and name it `Fishes1989`.
-3. Update and save the `animals.bib` BibTeX bibliography with the new `Fishes1989` entry.
-4. Set or create the `plants.bib` BibTeX bibliography as the new working bibliography.
-5. Create a new `book` type entry and name it `Orchids2006`.
-6. Update and save the `plants.bib` bibliography with the new `Orchids2006` entry.
+has the following effects:
+1. The first `in` command results in parsing of the `animals.bib` file, which is then loaded as the working bibliography. If `animals.bib` does not exist, then it is created, and an empty working bibliography is loaded.
+2. The `new` command creates a blank `article` type entry in the context (see below), and the `name` command rekeys it as `Fishes1989`.
+3. The second `in` command first causes the working bibliography to be updated with the current context, which here is just the new `Fishes1999` entry, and clears the context. Next it generates a formatted *BibTeX* file from the working bibliography and then writes it back to `animals.bib`. Finally, it parses the `plants.bib` file and loads it as the new working bibliography creating the `plants.bib` file if it did not previously exist.
+4. The second `new` and `name` commands do the same thing as the previous ones.
+5. When the script finishes, the working bibliography is updated with the final context, which contains just the book-type entry rekeyed as `Orchids2006`, and then written back to `plants.bib`.
 
 As a convenience, you can also run *btx* without an initial `in` command. In ths case, the current working directory will be searched for a single `.bib` file, and this will be used as the working bibliography. If there is no `.bib` file in the current working directory or there is more than one `.bib` file, then *btx* will quit with an error message.
 
-## The import bibliography and the `from` command
+# The import bibliography and the `from` command
 
 In addition to the working bibliography, you can also designate an import bibliography using the `from` command. The import bibliography serves as a source of entries that you can use to build a new, smaller bibliography. For example, suppose you have a large centralized BibTeX repository called `everything.bib` with hundreds of entries, but you are writing a paper specifically about cats that will be submitted to a journal. You don't want to send the entire `everything.bib` file in your submission and instead want to create a smaller `cats.bib` file containing only the entries `Tabbies2016` and `Calicos2014` extracted from `everything.bib`. You would do this with the following script:
 ```
@@ -35,15 +47,15 @@ btx in cats.bib, from everything.bib, take Tabbies2016 Calicos2014
 ```
 Here `from` sets the import bibliography, and the `take` command designates the references to import to `cats.bib`, which is set using `in`. The `take` command is discussed further below in the section on working with contexts. Unlike the working bibliography, an import bibliography need not always be set. Furthermore, the import bibliography is never updated or changed in any way unless you also set it as the export bibliography (see below).
 
-### Resetting and unsetting the import bibliography
+## Resetting and unsetting the import bibliography
 
-Each time the `from` command is envoked, it has no effect other than to simply reset the import bibliography leaving the context unchanged (see below). However, if you try to use `from` on the same file used for the working bibliography, then the effect is to simply unset the import bibliography. In other words, the working and import bibliographies can never reference the same file (however, the import and export bibliographies can reference the same file, see below). Likewise, if you use the `from` command without a file path argument, then it will again just unset the import bibliography and do nothing else.
+Each time the `from` command is envoked, it has no effect other than to simply reset the import bibliography leaving the context unchanged. However, if you try to use `from` on the same file used for the working bibliography, then the effect is to simply unset the import bibliography. In other words, the working and import bibliographies can never reference the same file (however, the import and export bibliographies can reference the same file, see below). Likewise, if you use the `from` command without a file path argument, then it will again just unset the import bibliography and do nothing else.
 
-## The export bibliography and the `to` command
+# The export bibliography and the `to` command
 
-Finally, you can also designate an export bibliography using the `to` command. The `to` command works similar to `in` such that if the designated export bibliography file does not exist, then it will be created. The export bibliography serves as a target to which you can *send* references from the current working bibliography. Therefore, *btx* will write to the export bibliography (in contrast to its behavior with the import bibliography). This allows you to treat the working bibilography as your central repository from which you can create or update other BibTeX files.
+The export bibliography serves as a target to which you can *send* references from the current working bibliography. Therefore, *btx* will write to the export bibliography (in contrast to its behavior with the import bibliography). This allows you to treat the working bibilography as your central repository from which you can create or update other BibTeX files.
 
-For example, we could also accomplish the same goal discussed in the above example for the import bibliography with the script:
+You designate an export bibliography using the `to` command. The `to` command works similar to `in` such that if the designated export bibliography file does not exist, then it will be created. For example, we could also accomplish the same goal discussed in the above example for the import bibliography with the script:
 ```
 btx in everything.bib, get Tabbies2016 Calicos2014 and to cats.bib, send
 ```
@@ -53,6 +65,6 @@ btx in everything.bib, get Tabbies2016 Calicos2014 and send to cats.bib
 ```
 The `get` and `send` commands are discussed further below.
 
-### Unsetting and changing the export bibliography
+## Unsetting and changing the export bibliography
 
-Each time the `to` command is envoked, the current export bibliography gets saved and the new export bibliography gets loaded. If the `to` file path is the same as that to the current working bibliography then the current export bibliography gets saved and then unset. In other words, the export and working bibliographies can never reference the same file. You will get the same effect by using `to` with no arguments. However, you *can* set the export bibliography to reference the same file as the import bibilography. This will allow you change the import bibliography file without changing the entries that *btx* *sees* in the import bibliography as it was previously loaded.
+Each time the `to` command is envoked, the current export bibliography gets saved and the new export bibliography gets loaded. If the `to` file path is the same as that to the current working bibliography then the current export bibliography gets saved and then unset. In other words, the export and working bibliographies can never reference the same file. You will get the same effect by using `to` with no arguments. However, you *can* set the export bibliography to reference the same file as the import bibilography. This will allow you change the import bibliography file without changing the entries that *btx* *sees* in the import bibliography as it was first loaded.
