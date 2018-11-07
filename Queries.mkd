@@ -1,0 +1,30 @@
+## Overview
+
+The query-type commands provide information on the current bibliographies and the current context. These commands have no effect on the current context.
+
+##### Viewing entries: `view`
+
+You can pretty-print the details of all references in the current context using the `view` command. Any "missing entries" will also be displayed as such. This command otherwise leaves the context unchanged. You can use this command to easily lookup references in a large *BibTeX* bibliography.
+
+For example, if `animals.bib` contains the references `Cats2016` and `Dogs1984`, you can view their details using:
+```
+btx in animals.bib, get Cats2016 Dogs1984 and view
+```
+When the script finishes, the working bibliography is updated with the current context containing `Cats2016` and `Dogs1984`, which have not changed so there is no net effect. The same would happen with
+```
+btx in animals.bib, pull Cats2016 Dogs1984 and view:
+```
+Only now `Cats2016` and `Dogs2018` are first deleted from the working bibliography and then just written back to it again. So again, the net effect is no change.
+
+## Summarizing the bibliographies and context: `info`
+
+A summary of all the bibliographies including the total number of entries and file path of each is provided with the `info` command. This command also lists all the entries in the current context. The `info` command can also take arguments, which are then just redisplayed as a header. Therefore, you can use `info` to keep track of how the context and bibliographies are changing at each point in your script.
+
+## Listing entries in the *working bibliography*: `list`
+
+You can display one-line (i.e., 80-character-max) summaries of all the entries in the *working bibliography* using the `list` command with no argument. You can also restrict the entries displayed by providing prefixes to match entry keys on. For example,
+```
+btx in animals.bib, list Cat Dog
+```
+will display a summary line for any entry in `animals.bib` whose key begins with `Cat` or `Dog`.
+
