@@ -1,8 +1,19 @@
+## Contents
+
+* [Overview](
+  #overview)
+* [Viewing entries: `view`](
+  #viewing-entries-view)
+* [Summarizing the bibliographies and *context*: `info`](
+  #summarizing-the-bibliographies-and-context-info)
+* [Listing entries in the *working bibliography*: `list`](
+  #listing-entries-in-the-working-bibliography-list)
+
 ## Overview
 
 The query-type commands provide information on the current bibliographies and the current context. These commands have no effect on the current context.
 
-##### Viewing entries: `view`
+## Viewing entries: `view`
 
 You can pretty-print the details of all references in the current context using the `view` command. Any "missing entries" will also be displayed as such. This command otherwise leaves the context unchanged. You can use this command to easily lookup references in a large *BibTeX* bibliography.
 
