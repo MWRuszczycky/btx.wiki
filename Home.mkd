@@ -1,0 +1,54 @@
+## Welcome to the *btx* wiki!
+
+## Contents
+
+* [Model](https://github.com/MWRuszczycky/btx/wiki/Model)
+* [Bibliographies](https://github.com/MWRuszczycky/btx/wiki/Bibliographies)
+    * [Overview](
+       #overview)
+    * [The working bibliography and the `in` command](
+       #the-working-bibliography-and-the-in-command)
+    * [The import bibliography and the `from` command](
+       #the-import-bibliography-and-the-from-command)
+        * [Resetting and unsetting the import bibliography](
+           #resetting-and-unsetting-the-import-bibliography)
+    * [The export bibliography and the `to` command](
+       #the-export-bibliography-and-the-to-command)
+        * [Unsetting and changing the export bibliography](
+           #unsetting-and-changing-the-export-bibliography)
+* [Constructors](https://github.com/MWRuszczycky/btx/wiki/Constructors)
+* [Operators](https://github.com/MWRuszczycky/btx/wiki/Operators)
+    * [Updating the working bibliography](
+      #updating-the-working-bibliography)
+    * [Deleting entries: `pull` and `toss`](
+      #deleting-entries-pull-and-toss)
+    * [Renaming entries: `pull` and `name`](
+      #renaming-entries-pull-and-name)
+    * [Exporting and moving entries: `send`](
+      #exporting-and-moving-entries-send)
+    * [Importing entries: `take`](
+      #importing-entries-take)
+    * [Editing entries: `edit`](
+      #editing-entries-edit)
+* [Queries](https://github.com/MWRuszczycky/btx/wiki/Queries)
+    * [Overview](
+      #overview)
+    * [Viewing entries: `view`](
+      #viewing-entries-view)
+    * [Summarizing the bibliographies and context: `info`](
+      #summarizing-the-bibliographies-and-context-info)
+    * [Listing entries in the working bibliography: `list`](
+      #listing-entries-in-the-working-bibliography-list)
+* [Scripting with *btx*](https://github.com/MWRuszczycky/btx/wiki/Scripting)
+
+## Getting help
+
+*btx* is written with an emphasis on help documentation. You can get a complete list of all currently supported commands using:
+```
+btx help
+```
+You can get detailed information about any one command using:
+```
+btx help <command>
+```
+for example, to get the details about the `get` command use `btx help get`.

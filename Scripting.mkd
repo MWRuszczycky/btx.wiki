@@ -1,0 +1,34 @@
+**This functionality is still being developed and some of the basic syntax and command line options are likely to change. In particular better handling for large numbers of command arguments will be implemented.**
+
+You can also run longer *btx* scripts from a file using `run`. In this case, new line characters become synonymous with the `and` key-word and the `,` token, so that each command can just be placed on a separate line. For example, suppose we have three bibliographies `animals.bib`, `everything.bib` and `some_other.bib`. We can then write the following script and save it in a file named `my_btx_script`:
+```
+in animals.bib
+    from everything.bib
+    take Cats2016 Dogs1984
+    view
+    edit vim
+    get Cats2016
+    name BigCats
+    view
+    send to some_other.bib
+    get Fishes1999
+    send
+    info
+```
+Next we can run the script from file using the `run` command in *btx*,
+```
+btx run my_btx_script
+```
+This will have the following effects:
+1. Set `animals.bib` as the *working bibliography*.
+2. Set `everything.bib` as the *import bibliography*.
+3. Bring the entries `Cats2016` and `Dogs1984` from `everything.bib` into the context.
+4. Use `view` to provide verbose output about the context.
+5. Edit both entries to, say, fix some typos in the titles.
+6. Save both entries to `animals.bib` and bring `Cats2016` alone back into the context.
+7. Rekey `Cats2016` to `BigCats`.
+8. Provide some verbose output.
+9. Export the rekeyed `BigCats` to `some_other.bib` as the *export bibliography*, clearing the context in the process.
+10. Repopulate the context with `Fishes1999`.
+11. Send `Fishes1999` to `some_other.bib` too.
+12. Summarize the final context, which is empty, and the three final bibliographies.
