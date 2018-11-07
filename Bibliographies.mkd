@@ -1,5 +1,7 @@
 # Contents
 
+* [Overview](
+   #overview)
 * [The *working bibliography* and the `in` command](
    #the-working-bibliography-and-the-in-command)
 * [The *import bibliography* and the `from` command](
