@@ -4,9 +4,9 @@
   #overview)
 * [Viewing entries: `view`](
   #viewing-entries-view)
-* [Summarizing the bibliographies and *context*: `info`](
+* [Summarizing the bibliographies and context: `info`](
   #summarizing-the-bibliographies-and-context-info)
-* [Listing entries in the *working bibliography*: `list`](
+* [Listing entries in the working bibliography: `list`](
   #listing-entries-in-the-working-bibliography-list)
 
 ## Overview
@@ -31,7 +31,7 @@ Only now `Cats2016` and `Dogs2018` are first deleted from the working bibliograp
 
 A summary of all the bibliographies including the total number of entries and file path of each is provided with the `info` command. This command also lists all the entries in the current context. The `info` command can also take arguments, which are then just redisplayed as a header. Therefore, you can use `info` to keep track of how the context and bibliographies are changing at each point in your script.
 
-## Listing entries in the *working bibliography*: `list`
+## Listing entries in the working bibliography: `list`
 
 You can display one-line (i.e., 80-character-max) summaries of all the entries in the *working bibliography* using the `list` command with no argument. You can also restrict the entries displayed by providing prefixes to match entry keys on. For example,
 ```
