@@ -5,41 +5,45 @@
 * [Model](https://github.com/MWRuszczycky/btx/wiki/Model)
 * [Bibliographies](https://github.com/MWRuszczycky/btx/wiki/Bibliographies)
     * [Overview](
-       #overview)
+       https://github.com/MWRuszczycky/btx/wiki/Bibliographies#overview)
     * [The working bibliography and the `in` command](
-       #the-working-bibliography-and-the-in-command)
+       https://github.com/MWRuszczycky/btx/wiki/Bibliographies#the-working-bibliography-and-the-in-command)
     * [The import bibliography and the `from` command](
-       #the-import-bibliography-and-the-from-command)
+       https://github.com/MWRuszczycky/btx/wiki/Bibliographies#the-import-bibliography-and-the-from-command)
         * [Resetting and unsetting the import bibliography](
            #resetting-and-unsetting-the-import-bibliography)
     * [The export bibliography and the `to` command](
-       #the-export-bibliography-and-the-to-command)
+       https://github.com/MWRuszczycky/btx/wiki/Bibliographies#the-export-bibliography-and-the-to-command)
         * [Unsetting and changing the export bibliography](
            #unsetting-and-changing-the-export-bibliography)
 * [Constructors](https://github.com/MWRuszczycky/btx/wiki/Constructors)
 * [Operators](https://github.com/MWRuszczycky/btx/wiki/Operators)
     * [Updating the working bibliography](
-      #updating-the-working-bibliography)
+      https://github.com/MWRuszczycky/btx/wiki/Operators#updating-the-working-bibliography)
     * [Deleting entries: `pull` and `toss`](
-      #deleting-entries-pull-and-toss)
+      https://github.com/MWRuszczycky/btx/wiki/Operators#deleting-entries-pull-and-toss)
     * [Renaming entries: `pull` and `name`](
-      #renaming-entries-pull-and-name)
+      https://github.com/MWRuszczycky/btx/wiki/Operators#renaming-entries-pull-and-name)
     * [Exporting and moving entries: `send`](
-      #exporting-and-moving-entries-send)
+      https://github.com/MWRuszczycky/btx/wiki/Operators#exporting-and-moving-entries-send)
     * [Importing entries: `take`](
-      #importing-entries-take)
+      https://github.com/MWRuszczycky/btx/wiki/Operators#importing-entries-take)
     * [Editing entries: `edit`](
-      #editing-entries-edit)
+      https://github.com/MWRuszczycky/btx/wiki/Operators#editing-entries-edit)
 * [Queries](https://github.com/MWRuszczycky/btx/wiki/Queries)
     * [Overview](
-      #overview)
+      https://github.com/MWRuszczycky/btx/wiki/Queries#overview)
     * [Viewing entries: `view`](
-      #viewing-entries-view)
+      https://github.com/MWRuszczycky/btx/wiki/Queries#viewing-entries-view)
     * [Summarizing the bibliographies and context: `info`](
-      #summarizing-the-bibliographies-and-context-info)
+      https://github.com/MWRuszczycky/btx/wiki/Queries#summarizing-the-bibliographies-and-context-info)
     * [Listing entries in the working bibliography: `list`](
-      #listing-entries-in-the-working-bibliography-list)
+      https://github.com/MWRuszczycky/btx/wiki/Queries#listing-entries-in-the-working-bibliography-list)
 * [Scripting with *btx*](https://github.com/MWRuszczycky/btx/wiki/Scripting)
+    * [Writing longer scripts](
+      https://github.com/MWRuszczycky/btx/wiki/Scripting#writing-longer-scripts)
+    * [Using *btx* as a "REPL"](
+      https://github.com/MWRuszczycky/btx/wiki/Scripting#using-btx-as-a-repl)
 
 ## Getting help
 

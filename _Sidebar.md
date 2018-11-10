@@ -9,3 +9,5 @@
 [Operators](https://github.com/MWRuszczycky/btx/wiki/Operators)
 
 [Queries](https://github.com/MWRuszczycky/btx/wiki/Queries)
+
+[Scripting](https://github.com/MWRuszczycky/btx/wiki/Scripting)

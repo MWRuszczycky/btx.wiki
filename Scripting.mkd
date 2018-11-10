@@ -1,34 +1,37 @@
-**This functionality is still being developed and some of the basic syntax and command line options are likely to change. In particular better handling for large numbers of command arguments will be implemented.**
+## Contents
 
-You can also run longer *btx* scripts from a file using `run`. In this case, new line characters become synonymous with the `and` key-word and the `,` token, so that each command can just be placed on a separate line. For example, suppose we have three bibliographies `animals.bib`, `everything.bib` and `some_other.bib`. We can then write the following script and save it in a file named `my_btx_script`:
+* [Writing longer scripts](
+   #writing-longer-scripts)
+* [Using *btx* as a "REPL"](
+   #using-btx-as-a-repl)
+
+## Writing longer scripts
+
+You can also run longer *btx* scripts from a file using `run`. In this case, new line characters become synonymous with the `and` key-word and the `,` token, so that each command can just be placed on a separate line. Likewise, you can use the `with` command to connect argument lists on different lines to improve readability. The `with` command can also be replaced with the token `+` to make things even more concise. Parsing of the scripts is insensitive to whitespace, so you can use indentation to keep things formatted. You can also use separated lines; however, argument lists connected with `with` keywords must be on adjacent lines.
+
+For example, suppose we have the bibliography `enzymeKinetics.bib`, and we want to download five references based on the digital-object-identifiers of the corresponding publications, rename them and then edit them using *Vim*. We could do all this with the script:
 ```
-in animals.bib
-    from everything.bib
-    take Cats2016 Dogs1984
-    view
+in enzymeKinetics.bib
+    doi 10.1021/bi00685a029
+        with 10.1021/j150544a010
+        with 10.1021/bi00289a003
+    info After download
+    name Cleland1975
+        + King1956
+        + Ray1983
     edit vim
-    get Cats2016
-    name BigCats
-    view
-    send to some_other.bib
-    get Fishes1999
-    send
-    info
+    info Final
 ```
-Next we can run the script from file using the `run` command in *btx*,
+Here we use the `info` command to see what happened as the script run and supply it with a string (i.e., "After download" and "Final") so we know at what point in the script the information is being displayed. We have also used the `with` keyword with the `doi` command and the `+` token with the `name` command to illustrate the two options, however these are interchangeble. If we save this script to a file called `myScript`, then we can run it in *btx* with:
 ```
-btx run my_btx_script
+btx run myScript
 ```
-This will have the following effects:
-1. Set `animals.bib` as the *working bibliography*.
-2. Set `everything.bib` as the *import bibliography*.
-3. Bring the entries `Cats2016` and `Dogs1984` from `everything.bib` into the context.
-4. Use `view` to provide verbose output about the context.
-5. Edit both entries to, say, fix some typos in the titles.
-6. Save both entries to `animals.bib` and bring `Cats2016` alone back into the context.
-7. Rekey `Cats2016` to `BigCats`.
-8. Provide some verbose output.
-9. Export the rekeyed `BigCats` to `some_other.bib` as the *export bibliography*, clearing the context in the process.
-10. Repopulate the context with `Fishes1999`.
-11. Send `Fishes1999` to `some_other.bib` too.
-12. Summarize the final context, which is empty, and the three final bibliographies.
+This will then download the three *BibTeX* entries, rekey them as indicated and generate *Vim* sessions to edit each in turn before finally updating the working bibliography and saving it as the *BibTeX* file `enzymeKinetics.bib`.
+
+## Using *btx* as a "REPL"
+
+If you run *btx* by invoking it simply as
+```
+btx run
+```
+then it will attempt to read a script from standard input. The effect is equivalent to a REPL where you can interactively work with a bibliography. For this to work, however, your current working directory must contain one and only one `.bib` file, which will automatically be set as the working bibliography. During such an interactive session, you can save the current context to the working bibliography and write both the working and export bibliographies to file using the `save` command, which ignores all arguments. You normally do not need to use the `save` command with scripts read from a file or the command line, since it is automatically inserted. However, you do need to use it to save your work in a REPL-type session (unless you use `in` or `to` to *reset* the working or export bibliographies). To quit interactive input after saving, use `ctrl-c`.
