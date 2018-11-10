@@ -33,7 +33,7 @@ A summary of all the bibliographies including the total number of entries and fi
 
 ## Listing entries in the working bibliography: `list`
 
-You can display one-line (i.e., 80-character-max) summaries of all the entries in the *working bibliography* using the `list` command with no argument. You can also restrict the entries displayed by providing prefixes to match entry keys on. For example,
+You can display one-line (i.e., 80-character-max) summaries of all the entries in the *working bibliography* using the `list` command with the `all` argument (i.e., `list all`). You can also restrict the entries displayed by providing prefixes to match entry keys on. For example,
 ```
 btx in animals.bib, list Cat Dog
 ```
