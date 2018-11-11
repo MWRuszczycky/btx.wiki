@@ -8,8 +8,6 @@
   #renaming-entries-pull-and-name)
 * [Exporting and moving entries: `send`](
   #exporting-and-moving-entries-send)
-* [Importing entries: `take`](
-  #importing-entries-take)
 * [Editing entries: `edit`](
   #editing-entries-edit)
 
@@ -57,13 +55,6 @@ As with all *btx* commands, we can use composition to export the entries and cha
 btx in animals.bib, get Cats2016, name BigCats and send to some_other.bib
 ```
 After running this script, `animals.bib` and `some_other.bib` will have the same entry named with key `Cats2016` in `animals.bib` and key `BigCats` in `some_other.bib`.
-
-## Importing entries: `take`
-
-You can populate the context with entries from the import bibliography using the `take` command after setting the import bibliography using `from`. For example, if you want to import `Chickens1964` and `Chipmunks1996` from `everything.bib` to `animals.bib`, you could use the script
-```
-btx in animals.bib, from everything.bib, take Chickens1964 Chipmunks1996
-```
 
 ## Editing entries: `edit`
 

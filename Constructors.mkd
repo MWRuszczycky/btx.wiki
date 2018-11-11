@@ -13,4 +13,9 @@ or the internet. There are five such commands:
 
 All five of these commands first update the working bibliography with the current context before repopulating it. If no arguments are supplied to these commands, then the effect is to simply update the working bibliography and clear the context. If an entry is requested and not found in the given bibliography or cannot be downloaded, then a "missing entry" is added to the context that is tracked but otherwise ignored (i.e., "missing entries" have no effect on bibliographies when they are updated). If a new entry that has an unsupported type is requested, then a misc-type entry is produced.
 
+The `get`, `pull` and `take` commands can also take the argument `all`. This will bring all the entries in the respective bibliography into the current context according to the rules above. For example, if you wanted to copy your working bibliography `animals.bib` leaving out the entries `Chickens1964` and `Chipmunks1996`, you could use the script
+```
+btx in animals.bib, get all, toss Chickens1964 Chipmunks1996 and send to animals_copy.bib
+```
+
 Examples of how these five command are used to get different effects such as deleting or exporting an entry are provided in the discussion on [context operators](https://github.com/MWRuszczycky/btx/wiki/Operators). You can also get more details about each operator using `btx help <command>`.

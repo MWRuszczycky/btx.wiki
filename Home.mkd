@@ -26,8 +26,6 @@
       https://github.com/MWRuszczycky/btx/wiki/Operators#renaming-entries-pull-and-name)
     * [Exporting and moving entries: `send`](
       https://github.com/MWRuszczycky/btx/wiki/Operators#exporting-and-moving-entries-send)
-    * [Importing entries: `take`](
-      https://github.com/MWRuszczycky/btx/wiki/Operators#importing-entries-take)
     * [Editing entries: `edit`](
       https://github.com/MWRuszczycky/btx/wiki/Operators#editing-entries-edit)
 * [Queries](https://github.com/MWRuszczycky/btx/wiki/Queries)
