@@ -1,12 +1,16 @@
 ## Context constructors
 
-*Context constructors* populate (or depopulate) the context with entries drawn from either the working bibliography or the import bibliography. There are five such commands:
+*Context constructors* populate the context with entries drawn from either the
+[working bibliography](https://github.com/MWRuszczycky/btx/wiki/Bibliographies#the-working-bibliography-and-the-in-command),
+the
+[import bibliography](https://github.com/MWRuszczycky/btx/wiki/Bibliographies#the-import-bibliography-and-the-from-command),
+or the internet. There are five such commands:
 1. `get` populates the context with entries from the working bibliography without changing it.
 2. `pull` is the same as `get`, but deletes the entries from the working bibliography.
 3. `take` is the same as `get` but draws the entries from the import bibliography.
 4. `new` populates the context with blank entries of the specified types having generic names.
 5. `doi` populates the context with entries downloaded from the internet using the doi-identifiers for the corresponding publications.
 
-All five of these commands first update the working bibliography with the current context before repopulating it. If no arguments are supplied to these commands, then the effect is to simply update the working bibliography and clear the context. If an entry is requested and not found in the given bibliography or cannot be downloaded, then a "missing entry" is added to the context that is tracked but otherwise ignored (i.e., "missing entries" have no effect on bibliographies when they are updated). If a new entry of an unsupported type is requested, then an article type entry is produced with a minimum number of fields.
+All five of these commands first update the working bibliography with the current context before repopulating it. If no arguments are supplied to these commands, then the effect is to simply update the working bibliography and clear the context. If an entry is requested and not found in the given bibliography or cannot be downloaded, then a "missing entry" is added to the context that is tracked but otherwise ignored (i.e., "missing entries" have no effect on bibliographies when they are updated). If a new entry that has an unsupported type is requested, then a misc-type entry is produced.
 
-Examples of how these five command are used to get different effects such as deleting or exporting an entry are provided in the discussion on [context operators](https://github.com/MWRuszczycky/btx/wiki/Operators).
+Examples of how these five command are used to get different effects such as deleting or exporting an entry are provided in the discussion on [context operators](https://github.com/MWRuszczycky/btx/wiki/Operators). You can also get more details about each operator using `btx help <command>`.
