@@ -15,18 +15,18 @@
 
 ## Overview
 
-When *btx* runs, it parses and loads *BibTeX* `.bib` files into memory separate from the original file. The *btx* script you write then manipulates these *bibliographies* without updating the original files until the biblography is either exchanged out or the script finishes execution. There are three types of bibliography that *btx* works with:
+When *btx* runs, it parses and loads *BibTeX* `.bib` files into memory and manages them independently of the original file. The *btx* script you write then manipulates these *bibliographies* without updating the original files until the biblography is either exchanged out or the script finishes execution. There are three types of bibliography that *btx* works with:
 1. The *working bibliography*, which is the focus and must always be set.
-2. The *import bibliography*, which is optionally set.
-3. The *export bibliography*, which is optionally set.
+2. The *import bibliography*, where you can draw entries from and is optionally set.
+3. The *export bibliography*, here you can send entries to and is optionally set.
 
 ## The working bibliography and the `in` command
 
-The working bibliography must always be set and is the default bibliography to which most of the *btx* commands apply. This bibliography is set using the `in` command to designate the `.bib` file to load. For example,
+The working bibliography must always be set and is the default bibliography that gets updated as your script runs. This bibliography is set using the `in` command, which designates the `.bib` file to load. For example,
 ```
 btx in animals.bib and ...
 ```
-has the effect of parsing the *BibTeX* file `animals.bib` to generate a *btx* working bibliography for manipulation. If the file `animals.bib` does not exist, then it will be created. This is how you can use `in` to create new *BibTeX* bibliography files.
+has the effect of parsing the *BibTeX* file `animals.bib` to generate the *btx* working bibliography ready for updating. If the file `animals.bib` does not exist, then it will be created. This is how you can use `in` to create new *BibTeX* bibliography files.
 
 You can also use the `in` command to *change* the working bibliography. For example, the script:
 ```
@@ -34,7 +34,7 @@ btx in animals.bib, new article, name Fish1989 and in plants.bib, new book, name
 ```
 has the following effects:
 1. The first `in` command results in parsing of the `animals.bib` file, which is then loaded as the working bibliography. If `animals.bib` does not exist, then it is created, and an empty working bibliography is loaded.
-2. The `new` command creates a blank `article` type entry in the context (see below), and the `name` command rekeys it as `Fishes1989`.
+2. The `new` command creates a blank `article` type entry in the context, and the `name` command rekeys it as `Fishes1989`.
 3. The second `in` command first causes the working bibliography to be updated with the current context, which here is just the new `Fishes1999` entry, and clears the context. Next it generates a formatted *BibTeX* file from the working bibliography and then writes it back to `animals.bib`. Finally, it parses the `plants.bib` file and loads it as the new working bibliography creating the `plants.bib` file if it did not previously exist.
 4. The second `new` and `name` commands do the same thing as the previous ones, but with a new book-type entry this time.
 5. When the script finishes, the working bibliography is updated with the final context, which contains just the book-type entry rekeyed as `Orchids2006`, and then written back to `plants.bib`.
@@ -47,7 +47,7 @@ In addition to the working bibliography, you can also designate an import biblio
 ```
 btx in cats.bib, from everything.bib, take Tabbies2016 Calicos2014
 ```
-Here `from` sets the import bibliography, and the `take` command designates the entries to import from `everything.bib` to the current context. When the script finishes, the working bibliography (i.e., `cats.bib`) will be updated with the current context and thus the two entries imported from `everything.bib`. The `take` command is discussed further below in the section on working with contexts. Unlike the working bibliography, an import bibliography need not always be set. Furthermore, the import bibliography is never updated or changed in any way unless you also set it as the export bibliography (see below).
+Here `from` sets the import bibliography, and the `take` command designates the entries to import from `everything.bib` to the current context. When the script finishes, the working bibliography (i.e., `cats.bib`) will be updated with the current context and thus the two entries imported from `everything.bib`. Unlike the working bibliography, an import bibliography need not always be set. Furthermore, the import bibliography is never updated or changed in any way unless you also set it as the export bibliography.
 
 ### Resetting and unsetting the import bibliography
 
@@ -55,17 +55,16 @@ Each time the `from` command is envoked, it has no effect other than to simply r
 
 ## The export bibliography and the `to` command
 
-The export bibliography serves as a target to which you can *send* references from the current working bibliography. Therefore, *btx* will write to the export bibliography (in contrast to its behavior with the import bibliography). This allows you to treat the working bibilography as your central repository from which you can create or update other *BibTeX* files.
+The export bibliography serves as a target to which you can *send* references from the current context. Therefore, *btx* will write to the export bibliography (in contrast to its behavior with the import bibliography). This allows you to treat the working bibliography as your central repository from which you can create or update other *BibTeX* files.
 
 You designate an export bibliography using the `to` command. The `to` command works similar to `in` such that if the designated export bibliography file does not exist, then it will be created. For example, we could also accomplish the same goal discussed in the above example for the import bibliography with the script:
 ```
 btx in everything.bib, get Tabbies2016 Calicos2014 and to cats.bib, send
 ```
-The `get` command is discussed below but essentially designates which entries from the working bibliography will be exported to `cats.bib` using the `send` command. The `send` and `to` commands can also be combined into a single "sugared command" `send to` such that the following script will have the same effect:
+The `get` command designates which entries from the working bibliography will be used to populate the context and thus exported to `cats.bib` using the subsequent `send` command. The `send` and `to` commands can also be combined into a single "sugared command" `send to` such that the following script will have the same effect:
 ```
 btx in everything.bib, get Tabbies2016 Calicos2014 and send to cats.bib
 ```
-The `get` and `send` commands are discussed further below.
 
 ### Unsetting and changing the export bibliography
 
