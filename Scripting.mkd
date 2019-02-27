@@ -2,8 +2,6 @@
 
 * [Writing longer scripts](
    #writing-longer-scripts)
-* [Using *btx* as a "REPL"](
-   #using-btx-as-a-repl)
 
 ## Writing longer scripts
 
@@ -27,11 +25,3 @@ Here we use the `info` command to see what happened as the script ran and supply
 btx run myScript
 ```
 This will then download the three *BibTeX* entries, rekey them as indicated and generate *Vim* sessions to edit each in turn before finally updating the working bibliography and saving it as the *BibTeX* file `enzymeKinetics.bib`.
-
-## Using *btx* as a "REPL"
-
-If you run *btx* by invoking it simply as
-```
-btx run
-```
-then it will attempt to read a script from standard input. The effect is equivalent to a REPL where you can interactively work with a bibliography. For this to work, however, your current working directory must contain one and only one `.bib` file, which will automatically be set as the working bibliography. During such an interactive session, you can save the current context to the working bibliography and write both the working and export bibliographies to file using the `save` command, which ignores all arguments. You normally do not need to use the `save` command with scripts read from a file or the command line, since it is automatically inserted. However, you do need to use it to save your work in a REPL-type session (unless you use `in` or `to` to *reset* the working or export bibliographies). To quit interactive input after saving, use `ctrl-c`.
