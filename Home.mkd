@@ -35,8 +35,6 @@
       https://github.com/MWRuszczycky/btx/wiki/Queries#viewing-entries-view)
     * [Summarizing the bibliographies and context: `info`](
       https://github.com/MWRuszczycky/btx/wiki/Queries#summarizing-the-bibliographies-and-context-info)
-    * [Listing entries in the working bibliography: `list`](
-      https://github.com/MWRuszczycky/btx/wiki/Queries#listing-entries-in-the-working-bibliography-list)
 * [Scripting with *btx*](https://github.com/MWRuszczycky/btx/wiki/Scripting)
     * [Writing longer scripts](
       https://github.com/MWRuszczycky/btx/wiki/Scripting#writing-longer-scripts)

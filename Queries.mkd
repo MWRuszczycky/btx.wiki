@@ -6,8 +6,6 @@
   #viewing-entries-view)
 * [Summarizing the bibliographies and context: `info`](
   #summarizing-the-bibliographies-and-context-info)
-* [Listing entries in the working bibliography: `list`](
-  #listing-entries-in-the-working-bibliography-list)
 
 ## Overview
 
@@ -27,15 +25,8 @@ btx in animals.bib, pull Cats2016 Dogs1984 and view:
 ```
 Only now `Cats2016` and `Dogs2018` are first deleted from the working bibliography and then just written back to it again. So again, the net effect is no change.
 
+The `view` command alone displays all information associated with the *BibTeX* entry. However, you can also summarize this information by using `view list` instead.
+
 ## Summarizing the bibliographies and context: `info`
 
 A summary of all the bibliographies including the total number of entries and file path of each is provided with the `info` command. This command also lists all the entries in the current context. The `info` command can also take arguments, which are then just redisplayed as a header. Therefore, you can use `info` to keep track of how the context and bibliographies are changing at each point in your script.
-
-## Listing entries in the working bibliography: `list`
-
-You can display one-line (i.e., 80-character-max) summaries of all the entries in the *working bibliography* using the `list` command with the `all` argument (i.e., `list all`). You can also restrict the entries displayed by providing prefixes to match entry keys on. For example,
-```
-btx in animals.bib, list Cat Dog
-```
-will display a summary line for any entry in `animals.bib` whose key begins with `Cat` or `Dog`.
-
