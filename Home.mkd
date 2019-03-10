@@ -38,8 +38,10 @@
 * [Scripting with *btx*](https://github.com/MWRuszczycky/btx/wiki/Scripting)
     * [Writing longer scripts](
       https://github.com/MWRuszczycky/btx/wiki/Scripting#writing-longer-scripts)
-    * [Using *btx* as a "REPL"](
-      https://github.com/MWRuszczycky/btx/wiki/Scripting#using-btx-as-a-repl)
+
+## Tutorial
+
+* [Getting Started](https://github.com/MWRuszczycky/btx/wiki/GettingStarted)
 
 ## Getting help
 
