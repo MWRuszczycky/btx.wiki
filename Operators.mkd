@@ -17,9 +17,9 @@ The working bibliography is automatically updated at the end of each script with
 
 ## Deleting entries: `pull` and `toss`
 
-Entries are removed from the current context using the `toss` command with the keys of the entries you want to remove. You can completely clear the current context by using `toss all`. Composing this command with `pull` allows you to delete references from the working bibliography. For example, if `animals.bib` has the entry `Cats2016` that you want to get rid of, then you can use:
+Entries are removed from the current context using the `toss` command with the keys of the entries you want to remove. You can completely clear the current context by using `toss` with no arguments. Composing this command with `pull` allows you to delete references from the working bibliography. For example, if `animals.bib` has the entry `Cats2016` that you want to get rid of, then you can use:
 ```
-btx in animals.bib, pull Cats2016 and toss all
+btx in animals.bib, pull Cats2016 and toss
 ```
 The `toss` command can also be used to mask exports. For example, suppose you want to copy all entries in `animals.bib` to `some_other.bib` except the entries `Cats2016` and `Dogs1984`. You can then use:
 ```
