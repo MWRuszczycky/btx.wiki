@@ -9,7 +9,7 @@ $ btx in tutorial.bib, get Cats2016 Cleland1975 and view
 what we are doing is loading `tutorial.bib` as our working bibliography, populating the context with just the entries `Cats2016` and `Cleland1975` and then viewing all the entries currently in the context, which are just these two.
 
 Note that if you try and populate the context with an entry that does not exist, then *btx* won't do anything other than keep track of your mistake in case you try to do something with it. For example, try running:
-```sh
+```txt
 $ btx in tutorial.bib, get Cats2016 Dogs1986 and view
 ```
 You will see that `Dogs1986` has been managed as a 'missing entry'.
@@ -19,18 +19,18 @@ When a *btx* command sequence (i.e., script) finishes, the context is saved back
 ### Populating the context and creating a new entry
 
 There are several commands that can be used to populate the context with reference entries. The most important two are `get` and `pull`. The `get` command *copies* entries from the working bibliography to the context without changing it. In contrast, the `pull` command *moves* entries from the working bibliography to the context thereby deleting them from the working bibliography. Nevertheless, the following two usages will have the same effect
-```sh
+```txt
 $ btx in tutorial.bib, get Cats2016 and view
 $ btx in tutorial.bib, pull Cats2016 and view
 ```
 Because the `view` command did not change the `Cats2016` entry after loading it into the context, it was just saved back to the working bibliography unchanged. In the case of `get`, it just replaced itself. In the case of `pull`, it added it back after first deleting it. Thus, the *net* effect in both cases was the same. We'll see below why the difference between `get` and `pull` can provide finer control over how you edit bibliographies and the references they contain.
 
 Another useful command for populating the context is `new`. For example, if we want to create a new `article` and `book` entry, we could use
-```sh
+```txt
 $ btx in tutorial.bib, new article book and view list
 ```
 Running this script with the final `view list` command should produce the following output
-```sh
+```txt
 new_key_0: article,  <empty title field>
 new_key_1: book,  <empty title field>
 ```
@@ -39,11 +39,11 @@ Here the `new` command created the two requested blank references of the specifi
 ### Modifying entries
 
 In the above example, the two new entries were created with generic keys to avoid conflict with any existing references already in the working bibliography. First, look at all the current references in the `testBib.bib` with
-```sh
+```txt
 $ btx in tutorial.bib, get all and view list
 ```
 which should display the following:
-```sh
+```txt
 Atkins2005: book, Molecular Quantum Mechanics
 Cats2016: article, Synthesis of 4a$\alpha$,7$\alpha$,7a$\alpha$-Nepetalactone
 Cleland1975: article, Partition analysis and concept of net rate constants as ..
@@ -53,15 +53,15 @@ new_key_0: article,  <empty title field>
 new_key_1: book,  <empty title field>
 ```
 We can rename `new_key_0` as `anArticle2000` and `new_key_1` as `aBook2018`, with the following script
-```sh
+```txt
 $ btx in tutorial.bib, pull new_key_0 new_key_1 and name AnArticle2000 SomeBook2018
 ```
 Again running
-```sh
+```txt
 $ btx in tutorial.bib, get all and view list
 ```
 we should see that the keys have been updated:
-```sh
+```txt
 AnArticle2000: article,  <empty title field>
 Atkins2005: book, Molecular Quantum Mechanics
 Cats2016: article, Synthesis of 4a$\alpha$,7$\alpha$,7a$\alpha$-Nepetalactone
@@ -71,12 +71,12 @@ SomeBook2018: book,  <empty title field>
 Watson1953: article, Molecular Structure of Nucleic Acids: A Structure for Deo..
 ```
 Here `new_key_0` and `new_key_1` were deleted from the bibliography and replaced with their renamed counterparts. Suppose we now try doing something similar with `get` instead of `pull`,
-```sh
+```txt
 $ btx in tutorial.bib, get SomeBook2018 and name AnotherBook2018
 $ btx in tutorial.bib, get all and view list
 ```
 Now we should see the following output:
-```sh
+```txt
 AnArticle2000: article,  <empty title field>
 AnotherBook2018: book,  <empty title field>
 Atkins2005: book, Molecular Quantum Mechanics
@@ -97,26 +97,26 @@ If you look at the contents of `tutorial.bib` using `get all and view list`, you
 ### Other ways to populate the context
 
 There are several other ways to populate the context beyond `get`, `pull` and `new`. For example `doi` will attempt to download a *BibTeX* bibliography based on its digital-object identifier. For example, try the following script
-```sh
+```txt
 $ btx in tutorial.bib, doi 10.1021/bi00289a003 and name Ray1983
 ```
 You can see the newly downloaded reference with
-```sh
+```txt
 $ btx in tutorial.bib, get Ray1983 and view
 ```
 You will probably also notice that the `pages` field has the value `4625[?]4637` instead of the expected `4625-4637`. This is because the entry was downloaded with a non-ascii N-dash rather than an ascii hyphen to denote the page numbers. This can cause problems with *LaTeX* rendering, so *btx* will replace non-ascii characters with `[?]` whenever they are found in downloaded entries.
 
 You can also search the working bibliography with a search string and poplate the context with the matches using the `find` command. For example, try
-```sh
+```txt
 $ btx in tutorial.bib, find analysis and view list
 ```
 which will return
-```sh
+```txt
 Cleland1975: article, Partition analysis and concept of net rate constants as ..
 Durbin1998: book, Biological sequence analysis: Probabilistic models of protei..
 ```
 which are all the entries that contain the matiching string `analysis`. You can learn more about how the `find` command works by running
-```sh
+```txt
 $ btx help find
 ```
 Another useful tool for populating the context is the `take` command, which gives us access to entries in import bibliographies. We will go over this later in the tutorial.

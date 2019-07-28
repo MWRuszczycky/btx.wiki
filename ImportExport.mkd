@@ -23,11 +23,11 @@ Each time the `from` command is envoked, it has no effect other than to simply r
 An **export bibliography** serves as a target to which you can send entries from the working bibliography. Therefore, an export bibilography is essentially the opposite of an import bibliography, such that your working bibliography becomes the central repository that you can use to build other smaller *BibTeX* bibliographies.
 
 You designate an export bibliography using the `to` command. The `to` command works similar to `in` such that if the designated export bibliography file does not exist, then it will be created. For example, suppose we want to add the `Watson1953` reference to `myBib.bib` from `tutorial.bib`, but this time `tutorial.bib` will be the working bibliography. We could do this with
-```
+```txt
 btx in tutorial.bib, get Watson1953 and to myBib.bib, send
 ```
 Here we designate `tutorial.bib` as the working bibliography and populate the context with `Watson1953` using `get`. We then designate the export bibliography with the `to` command and modify it by adding all the entries in the context (i.e., just `Watson1953` here) using `send`. This also clears the context, so if we had used `pull Watson1953` instead of `get Watson1953`, then the effect would have been to *move* the entry from `tutorial.bib` to `myBib.bib` rather than copying it over. Finally, the `send` and `to` commands can be combined into a single `send to` command as follows. Thus, we could get the same effect with the following script
-```
+```txt
 btx in tutorial.bib, get Watson1953 and send to myBib.bib
 ```
 
