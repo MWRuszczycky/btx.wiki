@@ -22,7 +22,7 @@
     * [Deleting entries](https://github.com/MWRuszczycky/btx/wiki/Editing#deleting-entries)
     * [Editing entries](https://github.com/MWRuszczycky/btx/wiki/Editing#editing-entries)
 
-* [Import and Export Bibliographies](https://github.com/MWRuszcycky/btx/wiki/ImportExport)
+* [Import and Export Bibliographies](https://github.com/MWRuszczycky/btx/wiki/ImportExport)
     * [Import bibliographies](https://github.com/MWRuszczycky/btx/wiki/ImportExport#import-bibliographies)
     * [Export bibliographies](https://github.com/MWRuszczycky/btx/wiki/ImportExport#export-bibliographies)
 
