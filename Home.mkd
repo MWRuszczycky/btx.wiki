@@ -18,6 +18,10 @@
     * [Modifying entries](https://github.com/MWRuszczycky/btx/wiki/Context#modifying-entries)
     * [Other ways to populate the context](https://github.com/MWRuszczycky/btx/wiki/Context#other-ways-to-populate-the-context)
 
+* [Deleting and Editing Entries](https://github.com/MWRuszczycky/btx/wiki/Editing)
+    * [Deleting entries](https://github.com/MWRuszczycky/btx/wiki/Editing#deleting-entries)
+    * [Editing entries](https://github.com/MWRuszczycky/btx/wiki/Editing#editing-entries)
+
 ## Getting help
 
 *btx* is written with an emphasis on help documentation. You can get a complete list of all currently supported commands, keywords and directives using:
