@@ -3,7 +3,7 @@
 ### The *btx* *context*
 
 The basic idea behind *btx* is that it helps you to query and edit the entries of a *BibTeX* bibliography. You specify the **working bibliography** using the `in` command. To get entries to work on in the working bibliography, you first need to isolate them from the rest of the bibliography entries by placing them in the *btx* **context**. So, when we run the command
-```sh
+```txt
 $ btx in tutorial.bib, get Cats2016 Cleland1975 and view
 ```
 what we are doing is loading `tutorial.bib` as our working bibliography, populating the context with just the entries `Cats2016` and `Cleland1975` and then viewing all the entries currently in the context, which are just these two.
