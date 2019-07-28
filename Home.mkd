@@ -1,56 +1,25 @@
 ## Welcome to the *btx* wiki!
 
-## Contents
+## Downloading and compiling *btx*
 
-* [Model](https://github.com/MWRuszczycky/btx/wiki/Model)
-* [Bibliographies](https://github.com/MWRuszczycky/btx/wiki/Bibliographies)
-    * [Overview](
-       https://github.com/MWRuszczycky/btx/wiki/Bibliographies#overview)
-    * [The working bibliography and the `in` command](
-       https://github.com/MWRuszczycky/btx/wiki/Bibliographies#the-working-bibliography-and-the-in-command)
-    * [The import bibliography and the `from` command](
-       https://github.com/MWRuszczycky/btx/wiki/Bibliographies#the-import-bibliography-and-the-from-command)
-        * [Resetting and unsetting the import bibliography](
-           #resetting-and-unsetting-the-import-bibliography)
-    * [The export bibliography and the `to` command](
-       https://github.com/MWRuszczycky/btx/wiki/Bibliographies#the-export-bibliography-and-the-to-command)
-        * [Unsetting and changing the export bibliography](
-           #unsetting-and-changing-the-export-bibliography)
-* [Constructors](https://github.com/MWRuszczycky/btx/wiki/Constructors)
-* [Operators](https://github.com/MWRuszczycky/btx/wiki/Operators)
-    * [Updating the working bibliography](
-      https://github.com/MWRuszczycky/btx/wiki/Operators#updating-the-working-bibliography)
-    * [Deleting entries: `pull` and `toss`](
-      https://github.com/MWRuszczycky/btx/wiki/Operators#deleting-entries-pull-and-toss)
-    * [Renaming entries: `pull` and `name`](
-      https://github.com/MWRuszczycky/btx/wiki/Operators#renaming-entries-pull-and-name)
-    * [Exporting and moving entries: `send`](
-      https://github.com/MWRuszczycky/btx/wiki/Operators#exporting-and-moving-entries-send)
-    * [Editing entries: `edit`](
-      https://github.com/MWRuszczycky/btx/wiki/Operators#editing-entries-edit)
-* [Queries](https://github.com/MWRuszczycky/btx/wiki/Queries)
-    * [Overview](
-      https://github.com/MWRuszczycky/btx/wiki/Queries#overview)
-    * [Viewing entries: `view`](
-      https://github.com/MWRuszczycky/btx/wiki/Queries#viewing-entries-view)
-    * [Summarizing the bibliographies and context: `info`](
-      https://github.com/MWRuszczycky/btx/wiki/Queries#summarizing-the-bibliographies-and-context-info)
-* [Scripting with *btx*](https://github.com/MWRuszczycky/btx/wiki/Scripting)
-    * [Writing longer scripts](
-      https://github.com/MWRuszczycky/btx/wiki/Scripting#writing-longer-scripts)
+*btx* is developed using Haskell and the [Haskell Tool Stack](https://docs.haskellstack.org/en/stable/README/). Instructions for downloading the source code and compiling are provided [here](https://github.com/MWRuszczycky/btx/wiki/GettingStarted).
 
 ## Tutorial
 
-* [Getting Started](https://github.com/MWRuszczycky/btx/wiki/GettingStarted)
+* [The Basics](https://github.com/MWRuszczycky/btx/wiki/Basics)
+    * [Setting up the tutorial](https://github.com/MWRuszczycky/btx/wiki/Basics#setting-up-the-tutorial)
+    * [Loading and creating a working bibliography](https://github.com/MWRuszczycky/btx/wiki/Basics#loading-and-creating-a-working-bibliography)
+    * [Viewing the contents of a bibliography](https://github.com/MWRuszczycky/btx/wiki/Basics#viewing-the-contents-of-a-bibliography)
+    * [Separating commands](https://github.com/MWRuszczycky/btx/wiki/Basics#separating-commands)
 
 ## Getting help
 
-*btx* is written with an emphasis on help documentation. You can get a complete list of all currently supported commands using:
+*btx* is written with an emphasis on help documentation. You can get a complete list of all currently supported commands, keywords and directives using:
 ```
 btx help
 ```
-You can get detailed information about any one command using:
+You can get detailed information about any one command, keyword or directive using:
 ```
-btx help <command>
+btx help <what-you-want-to-know-about>
 ```
 for example, to get the details about the `get` command use `btx help get`.
