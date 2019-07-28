@@ -12,6 +12,12 @@
     * [Viewing the contents of a bibliography](https://github.com/MWRuszczycky/btx/wiki/Basics#viewing-the-contents-of-a-bibliography)
     * [Separating commands](https://github.com/MWRuszczycky/btx/wiki/Basics#separating-commands)
 
+* [Working with Bibliography Entries](https://github.com/MWRuszczycky/btx/wiki/Context)
+    * [The *btx* *context*](https://github.com/MWRuszczycky/btx/wiki/Context#the-btx-context)
+    * [Populating the context and creating a new entry](https://github.com/MWRuszczycky/btx/wiki/Context#populating-the-context-and-creating-a-new-entry)
+    * [Modifying entries](https://github.com/MWRuszczycky/btx/wiki/Context#modifying-entres)
+    * [Other ways to populate the context](https://github.com/MWRuszczycky/btx/wiki/Context#other-ways-to-populate-the-context)
+
 ## Getting help
 
 *btx* is written with an emphasis on help documentation. You can get a complete list of all currently supported commands, keywords and directives using:
