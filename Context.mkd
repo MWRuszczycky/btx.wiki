@@ -12,18 +12,18 @@ Note that if you try and populate the context with an entry that does not exist,
 ```txt
 $ btx in tutorial.bib, get Cats2016 Dogs1986 and view
 ```
-You will see that `Dogs1986` has been managed as a 'missing entry'.
+You will see that `Dogs1986` has been managed as a 'missing' entry.
 
 When a *btx* command sequence (i.e., script) finishes, the context is saved back to the working bibliography before the bibliography is written back to disk. If any entries in the working bibliography have the same *BibTeX* key as an entry in the context when it is saved back, then it is replaced with the entry from the context. Otherwise the entry in the context is saved back as a new entry in the bibliography. This is how we add, delete and change entries in the working bibliography.
 
 ### Populating the context and creating a new entry
 
-There are several commands that can be used to populate the context with reference entries. The most important two are `get` and `pull`. The `get` command *copies* entries from the working bibliography to the context without changing it. In contrast, the `pull` command *moves* entries from the working bibliography to the context thereby deleting them from the working bibliography. Nevertheless, the following two usages will have the same effect
+There are several commands that can be used to populate the context with reference entries. The most important two are `get` and `pull`. The `get` command *copies* entries from the working bibliography to the context without changing the former. In contrast, the `pull` command *moves* entries from the working bibliography to the context thereby deleting them from the working bibliography. Nevertheless, the following two usages will have the same effect
 ```txt
 $ btx in tutorial.bib, get Cats2016 and view
 $ btx in tutorial.bib, pull Cats2016 and view
 ```
-Because the `view` command did not change the `Cats2016` entry after loading it into the context, it was just saved back to the working bibliography unchanged. In the case of `get`, it just replaced itself. In the case of `pull`, it added it back after first deleting it. Thus, the *net* effect in both cases was the same. We'll see below why the difference between `get` and `pull` can provide finer control over how you edit bibliographies and the references they contain.
+Because the `view` command did not change the `Cats2016` entry after loading it into the context, it was just saved back to the working bibliography unchanged. In the case of `get`, it just replaced itself. In the case of `pull`, it was added back after first being deleted. Thus, the *net* effect in both cases was the same. We'll see below why the difference between `get` and `pull` can provide finer control over how you edit bibliographies and the reference entries they contain.
 
 Another useful command for populating the context is `new`. For example, if we want to create a new `article` and `book` entry, we could use
 ```txt
@@ -104,7 +104,7 @@ You can see the newly downloaded reference with
 ```txt
 $ btx in tutorial.bib, get Ray1983 and view
 ```
-You will probably also notice that the `pages` field has the value `4625[?]4637` instead of the expected `4625-4637`. This is because the entry was downloaded with a non-ascii N-dash rather than an ascii hyphen to denote the page numbers. This can cause problems with *LaTeX* rendering, so *btx* will replace non-ascii characters with `[?]` whenever they are found in downloaded entries.
+You will probably also notice that the `pages` field has the value `4625[?]4637` instead of the expected `4625-4637`. This is because the entry was downloaded with a non-ascii dash rather than an ascii hyphen to denote the page number range. This can cause problems with *LaTeX* rendering, so *btx* will replace non-ascii characters with `[?]` whenever they are found in downloaded entries.
 
 You can also search the working bibliography with a search string and poplate the context with the matches using the `find` command. For example, try
 ```txt
@@ -119,4 +119,6 @@ which are all the entries that contain the matiching string `analysis`. You can 
 ```txt
 $ btx help find
 ```
-Another useful tool for populating the context is the `take` command, which gives us access to entries in import bibliographies. We will go over this later in the tutorial.
+Another useful tool for populating the context is the `take` command, which gives us access to entries in import bibliographies. We will go over this [later in the tutorial](https://github.com/MWRuszczycky/btx/wiki/ImportExport#import-bibliographies).
+
+### [Next: Editing bibliography entries](https://github.com/MWRuszczycky/btx/wiki/Editing)
