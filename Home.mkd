@@ -22,6 +22,10 @@
     * [Deleting entries](https://github.com/MWRuszczycky/btx/wiki/Editing#deleting-entries)
     * [Editing entries](https://github.com/MWRuszczycky/btx/wiki/Editing#editing-entries)
 
+* [Import and Export Bibliographies](https://github.com/MWRuszcycky/btx/wiki/ImportExport)
+    * [Import bibliographies](https://github.com/MWRuszczycky/btx/wiki/ImportExport#import-bibliographies)
+    * [Export bibliographies](https://github.com/MWRuszczycky/btx/wiki/ImportExport#export-bibliographies)
+
 ## Getting help
 
 *btx* is written with an emphasis on help documentation. You can get a complete list of all currently supported commands, keywords and directives using:
