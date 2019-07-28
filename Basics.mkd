@@ -6,7 +6,7 @@ The first thing we need is a *BibTeX* bibliography file that we can mess around 
 ```txt
 $ cp test/bib/testBib.bib .
 ```
-This will copy a the test *BibTeX* file `testBib.bib` to the current working directory. First, open the newly copied `testBib.bib` file using your favor editor (e.g., *Vim*) to have a look. Inspection shows that this is a syntactically correct `.bib` file; however, the formatting is really bad. Now close the file, and we'll start working on it using *btx*.
+This will copy the test *BibTeX* file `testBib.bib` to the current working directory. First, open the newly copied `testBib.bib` file using your favor editor (e.g., *Vim*) to have a look. Inspection shows that this is a syntactically correct `.bib` file; however, the formatting is really bad. Now close your editor, and we'll start working on the file using *btx*.
 
 ### Loading and creating a working bibliography
 
@@ -57,3 +57,5 @@ $ btx in tutorial.bib, get all, view
 $ btx in tutorial.bib, get all and view
 $ btx in tutorial.bib, get all, and view
 ```
+
+### [Next: Working with bibliography entries](https://github.com/MWRuszczycky/btx/wiki/Context)

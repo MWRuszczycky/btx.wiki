@@ -30,10 +30,10 @@
 
 *btx* is written with an emphasis on help documentation. You can get a complete list of all currently supported commands, keywords and directives using:
 ```
-btx help
+$ btx help
 ```
 You can get detailed information about any one command, keyword or directive using:
 ```
-btx help <what-you-want-to-know-about>
+$ btx help <what-you-want-to-know-about>
 ```
 for example, to get the details about the `get` command use `btx help get`.
