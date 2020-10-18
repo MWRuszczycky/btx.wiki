@@ -14,16 +14,16 @@ $ btx in tutorial.bib, get Cats2016 Dogs1986 and view
 ```
 You will see that `Dogs1986` has been managed as a 'missing' entry.
 
-When a *btx* command sequence (i.e., script) finishes, the context is saved back to the working bibliography before the bibliography is written back to disk. If any entries in the working bibliography have the same *BibTeX* key as an entry in the context when it is saved back, then it is replaced with the entry from the context. Otherwise the entry in the context is saved back as a new entry in the bibliography. This is how we add, delete and change entries in the working bibliography.
+When a *btx* command sequence (i.e., script) finishes, the context is saved back to the working bibliography before the bibliography is written back to disk. If any entries in the working bibliography have the same *BibTeX* key as an entry in the context when it is saved back, then you will be presented with the option of replacing it. Otherwise the entry in the context is saved back as a new entry in the bibliography. This is how we add, delete and change entries in the working bibliography.
 
 ### Populating the context and creating a new entry
 
-There are several commands that can be used to populate the context with reference entries. The most important two are `get` and `pull`. The `get` command *copies* entries from the working bibliography to the context without changing the former. In contrast, the `pull` command *moves* entries from the working bibliography to the context thereby deleting them from the working bibliography. Nevertheless, the following two usages will have the same effect
+There are several commands that can be used to populate the context with reference entries. The most important two are `get` and `copy`. The `get` command *moves* entries from the working bibliography to the context thereby deleting it from the working bibliography. In contrast, the `copy` command *copies* entries from the working bibliography to the context thereby leaving the working bibliography unchanged. For example, try the following two commands
 ```txt
 $ btx in tutorial.bib, get Cats2016 and view
-$ btx in tutorial.bib, pull Cats2016 and view
+$ btx in tutorial.bib, copy Cats2016 and view
 ```
-Because the `view` command did not change the `Cats2016` entry after loading it into the context, it was just saved back to the working bibliography unchanged. In the case of `get`, it just replaced itself. In the case of `pull`, it was added back after first being deleted. Thus, the *net* effect in both cases was the same. We'll see below why the difference between `get` and `pull` can provide finer control over how you edit bibliographies and the reference entries they contain.
+The first command will just dislay the `Cats2016` entry and quit. The second command will do the same but then ask if you want to replace the `Cats2016` entry with its copy in the context. Going ahead with the replacement will leave the bibliography unchanged since they are the same entry. When viewing and editing entries, the `get` command is what we need; however, if we want to export entries, then we will typically use the `copy` command as described later on.
 
 Another useful command for populating the context is `new`. For example, if we want to create a new `article` and `book` entry, we could use
 ```txt
@@ -54,7 +54,7 @@ new_key_1: book,  <empty title field>
 ```
 We can rename `new_key_0` as `anArticle2000` and `new_key_1` as `aBook2018`, with the following script
 ```txt
-$ btx in tutorial.bib, pull new_key_0 new_key_1 and name AnArticle2000 SomeBook2018
+$ btx in tutorial.bib, get new_key_0 new_key_1 and name AnArticle2000 SomeBook2018
 ```
 Again running
 ```txt
@@ -70,9 +70,9 @@ Durbin1998: book, Biological sequence analysis: Probabilistic models of protei..
 SomeBook2018: book,  <empty title field>
 Watson1953: article, Molecular Structure of Nucleic Acids: A Structure for Deo..
 ```
-Here `new_key_0` and `new_key_1` were deleted from the bibliography and replaced with their renamed counterparts. Suppose we now try doing something similar with `get` instead of `pull`,
+Here `new_key_0` and `new_key_1` were deleted from the bibliography and replaced with their renamed counterparts. Suppose we now try doing something similar with `copy` instead of `get`,
 ```txt
-$ btx in tutorial.bib, get SomeBook2018 and name AnotherBook2018
+$ btx in tutorial.bib, copy SomeBook2018 and name AnotherBook2018
 $ btx in tutorial.bib, get all and view list
 ```
 Now we should see the following output:
@@ -86,7 +86,7 @@ Durbin1998: book, Biological sequence analysis: Probabilistic models of protei..
 SomeBook2018: book,  <empty title field>
 Watson1953: article, Molecular Structure of Nucleic Acids: A Structure for Deo..
 ```
-In contrast to the `pull` command, the `get` command resulted in a copy of `SomeBook2018` renamed as `AnotherBook2018`, because the original was never deleted from the working directory when it was copied to the context. After its key was changed, it was saved back as a new entry keeping the original.
+In contrast to the `get` command, the `copy` command resulted in a copy of `SomeBook2018` renamed as `AnotherBook2018`, because the original was never deleted from the working directory when it was copied to the context. After its key was changed, it was saved back as a new entry keeping the original.
 
 Finally, we could have combined the `new` and `name` commands together in a single script. For example, try the following:
 ```
@@ -96,7 +96,7 @@ If you look at the contents of `tutorial.bib` using `get all and view list`, you
 
 ### Other ways to populate the context
 
-There are several other ways to populate the context beyond `get`, `pull` and `new`. For example `doi` will attempt to download a *BibTeX* bibliography based on its digital-object identifier. For example, try the following script
+There are several other ways to populate the context beyond `get`, `copy` and `new`. For example `doi` will attempt to download a *BibTeX* bibliography based on its digital-object identifier. For example, try the following script
 ```txt
 $ btx in tutorial.bib, doi 10.1021/bi00289a003 and name Ray1983
 ```
