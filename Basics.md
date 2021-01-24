@@ -4,7 +4,7 @@
 
 The first thing we need is a *BibTeX* bibliography file that we can mess around with. Working in the cloned `btx/` repository directory, run the following command:
 ```txt
-$ cp test/Mock/bib/testBib.bib .
+$ cp res/tutorial/testBib.bib .
 ```
 This will copy the test *BibTeX* file `testBib.bib` to the current working directory. First, open the newly copied `testBib.bib` file using your favor editor (e.g., *Vim*) to have a look. Inspection shows that this is a syntactically correct `.bib` file; however, the formatting is really bad. Now close your editor, and we'll start working on the file using *btx*.
 
@@ -16,7 +16,7 @@ $ btx
 ```
 Now open the `testBib.bib` file again in your editor. You will see that the file has been neatly formatted. What happend is that *btx* read the `testBib.bib` file and then just wrote it back again, because we didn't tell it to do anything else. How did *btx* know which file to read? Try creating another `.bib` file with
 ```txt
-$ cp test/Mock/bib/testBib.bib tutorial.bib
+$ cp res/tutorial/testBib.bib tutorial.bib
 ```
 and run the above `btx` command again. Now you will get an error, because unless you specify which `.bib` file to open, *btx* will look for a *unique* `.bib` file in the current working directory and open that one. If there is no such unique file, then you must specify it using the `in` command. For example, try
 ```txt
